@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigBloc Construction Ltd – Comprehensive Stock Analysis Report</title>
+<meta name="description" content="Detailed investment analysis of BigBloc Construction Ltd (NSE: BIGBLOC) including financials, technicals, insider activity, and future growth triggers.">
+<style>
+    :root {
+        --primary: #2563eb;
+        --secondary: #1e40af;
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --success: #16a34a;
+        --danger: #dc2626;
+        --warning: #ca8a04;
+        --border: #e2e8f0;
+    }
+
+    /* Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    
+    body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding-bottom: 60px; }
+
+    /* Header */
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2rem 1rem; text-align: center; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    .ticker-badge { background: rgba(255,255,255,0.2); padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.5px; }
+    h1 { margin: 1rem 0 0.5rem; font-size: 1.8rem; }
+    .price-large { font-size: 2.5rem; font-weight: 700; margin: 0.5rem 0; }
+    .price-change { font-size: 1.1rem; font-weight: 500; }
+    .price-up { color: #86efac; }
+    .price-down { color: #fca5a5; }
+
+    /* Layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+    
+    /* Tabs */
+    .tabs-container { overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .tabs { display: flex; gap: 1rem; padding-bottom: 2px; }
+    .tab-btn {
+        background: none; border: none; padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600; cursor: pointer; transition: all 0.2s; border-bottom: 3px solid transparent; font-size: 0.95rem;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Sections */
+    .tab-content { display: none; animation: fadeIn 0.3s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .card { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .card-title { font-size: 1.1rem; font-weight: 600; color: var(--text-main); }
+    
+    /* Metrics */
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .metric-item { display: flex; flex-direction: column; }
+    .metric-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .metric-value { font-size: 1.1rem; font-weight: 600; }
+    .text-green { color: var(--success); }
+    .text-red { color: var(--danger); }
+
+    /* Tables */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-weight: 600; color: var(--text-muted); background-color: rgba(0,0,0,0.02); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Recommendation Box */
+    .rec-box { background: linear-gradient(135deg, #1e293b, #0f172a); color: white; padding: 2rem; border-radius: 16px; text-align: center; margin: 2rem 0; }
+    .rec-badge { display: inline-block; background: var(--warning); color: #fff; padding: 0.5rem 1.5rem; border-radius: 2rem; font-weight: 800; font-size: 1.2rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 12px rgba(202, 138, 4, 0.4); }
+    .target-price { font-size: 2rem; font-weight: 700; color: #fbbf24; }
+
+    /* Collapsible */
+    .collapsible { cursor: pointer; padding: 1rem; width: 100%; text-align: left; border: none; outline: none; background-color: rgba(0,0,0,0.03); border-radius: 8px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .collapsible:after { content: '\002B'; font-size: 1.2rem; font-weight: bold; }
+    .active-collapse:after { content: "\2212"; }
+    .collapse-content { padding: 0 1rem; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; background-color: var(--card-bg); margin-bottom: 1rem; }
+
+    /* Footer */
+    footer { text-align: center; font-size: 0.8rem; color: var(--text-muted); padding-top: 2rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+
+    /* Tooltip */
+    .tooltip { border-bottom: 1px dotted var(--text-muted); cursor: help; position: relative; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 5px; }
+    .tag-green { background: rgba(22, 163, 74, 0.1); color: var(--success); }
+    .tag-red { background: rgba(220, 38, 38, 0.1); color: var(--danger); }
+    .tag-blue { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+
+<header>
+    <span class="ticker-badge">NSE: BIGBLOC</span>
+    <h1>BigBloc Construction Ltd</h1>
+    <div class="price-large">₹66.40</div>
+    <div class="price-change price-down">▼ -40.7% (1Y) | <span class="price-up">▲ 13.8% (Post-Merger News)</span></div>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.9;">Leading AAC Block Manufacturer | Sustainable Infrastructure Play</p>
+</header>
+
+<div class="container">
+
+    <section id="overview" class="card" style="margin-bottom: 2rem;">
+        <div class="card-header">
+            <span class="card-title">🔍 Executive Summary</span>
+            <span class="tag tag-blue">Small Cap</span>
+        </div>
+        <p>BigBloc Construction is India's leading manufacturer of Aerated Autoclaved Concrete (AAC) blocks, a green building material replacing traditional red bricks. The company is currently in a <strong>transformational phase</strong>, having recently approved a merger of its subsidiaries to streamline operations. While FY25 financials have been impacted by capacity shutdowns for upgrades, the long-term structural story remains intact due to government green mandates and capacity expansion to 1.3M cubic meters.</p>
+        <div style="margin-top: 1rem; display: flex; gap: 10px; flex-wrap: wrap;">
+            <span class="tag tag-green">✅ Subsidiary Merger Approved</span>
+            <span class="tag tag-green">✅ Capacity Expansion (Wada Phase 2)</span>
+            <span class="tag tag-red">⚠️ Recent Quarterly Loss (Q2 FY26)</span>
+            <span class="tag tag-blue">ℹ️ 1:1 Bonus Issue (2024)</span>
+        </div>
+    </section>
+
+    <div class="tabs-container">
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'financials')">📊 Financials</button>
+            <button class="tab-btn" onclick="openTab(event, 'surge')">🚀 Why the Surge?</button>
+            <button class="tab-btn" onclick="openTab(event, 'hidden')">💎 Hidden Gems</button>
+            <button class="tab-btn" onclick="openTab(event, 'technicals')">📈 Technicals</button>
+            <button class="tab-btn" onclick="openTab(event, 'insiders')">👥 Insider Deals</button>
+            <button class="tab-btn" onclick="openTab(event, 'valuation')">🎯 Valuation & Verdict</button>
+        </nav>
+    </div>
+
+    <div id="tab-content">
+
+        <div id="financials" class="tab-content active">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Key Ratios (Consolidated)</span></div>
+                    <div class="metric-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Market Cap</span>
+                            <span class="metric-value">₹944 Cr</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">P/E Ratio (TTM)</span>
+                            <span class="metric-value text-red">Negative</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">ROE (3Y Avg)</span>
+                            <span class="metric-value text-green">~20%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">ROCE (FY24)</span>
+                            <span class="metric-value">17.2%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Debt/Equity</span>
+                            <span class="metric-value text-warning">1.40</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Q2 FY26 Rev Growth</span>
+                            <span class="metric-value text-green">+30.3% (YoY)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Annual Revenue & Net Profit Trend</span></div>
+                    <div style="height: 250px; position: relative;">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">*FY25 dip due to planned plant shutdown for upgrades.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">Recent Quarterly Performance (Q2 FY26 vs Q2 FY25)</span></div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Q2 FY26</th>
+                                <th>Q2 FY25</th>
+                                <th>Change (YoY)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Revenue</td>
+                                <td>₹67.3 Cr</td>
+                                <td>₹51.7 Cr</td>
+                                <td class="text-green">+30.3%</td>
+                                <td>🟢 Volume Growth</td>
+                            </tr>
+                            <tr>
+                                <td>EBITDA</td>
+                                <td>₹1.9 Cr</td>
+                                <td>₹7.7 Cr</td>
+                                <td class="text-red">-75.3%</td>
+                                <td>🔴 Margin Pressure</td>
+                            </tr>
+                            <tr>
+                                <td>Net Profit</td>
+                                <td>(₹1.19 Cr)</td>
+                                <td>₹3.03 Cr</td>
+                                <td class="text-red">Loss</td>
+                                <td>🔴 High Dep/Interest</td>
+                            </tr>
+                            <tr>
+                                <td>EPS</td>
+                                <td>(₹0.08)</td>
+                                <td>₹0.21</td>
+                                <td class="text-red">Negative</td>
+                                <td>🔴</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="surge" class="tab-content">
+            <div class="card" style="border-left: 5px solid var(--primary);">
+                <div class="card-header">
+                    <span class="card-title">🚀 Why did the stock surge ~14% recently?</span>
+                </div>
+                <div style="padding: 0.5rem 0;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">The Trigger: Strategic Restructuring (Nov 2025)</h3>
+                    <p>On November 26, 2025, BigBloc's board approved the <strong>merger of its two wholly-owned subsidiaries</strong>: <em>Starbigbloc Building Material Ltd</em> and <em>Bigbloc Building Elements Pvt Ltd</em>.</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Synergy Unlocked:</strong> The merged entity will have a combined turnover exceeding ₹180 Cr, creating a stronger balance sheet.</li>
+                        <li><strong>Operational Efficiency:</strong> Elimination of duplicate administrative costs and streamlined supply chains.</li>
+                        <li><strong>Market Reaction:</strong> The stock jumped 13.83% to ₹65.28 immediately following the news, signaling investor approval of the consolidation.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <span class="card-title">Future Projections (Concall Highlights)</span>
+                    <ul style="list-style-type: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.8rem;">🎯 <strong>Revenue Target:</strong> Management aims to double revenue within the next 2-3 years.</li>
+                        <li style="margin-bottom: 0.8rem;">🏭 <strong>Capacity:</strong> Total installed capacity reached <strong>1.3 Million CBM/annum</strong> with the completion of Wada Phase 2.</li>
+                        <li style="margin-bottom: 0.8rem;">🧪 <strong>Diversification:</strong> Entry into <strong>Construction Chemicals</strong> (jointing mortar, tile adhesives) to boost margins.</li>
+                        <li>🏗️ <strong>New Plant:</strong> Land acquired in Madhya Pradesh for a new facility to capture the Central India market.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="hidden" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">💎 Hidden Opportunities & Triggers</span></div>
+                    
+                    <button class="collapsible">🏛️ Government Policy Tailwinds (GST Cut)</button>
+                    <div class="collapse-content">
+                        <p style="padding: 10px 0;"><strong>Massive Trigger:</strong> The GST Council has recommended reducing GST on AAC blocks containing >50% fly ash from <strong>18% to 12%</strong>. This directly improves price competitiveness against red bricks (which saw tax hikes) and boosts margins.</p>
+                    </div>
+
+                    <button class="collapsible">🌍 Carbon Credits Revenue</button>
+                    <div class="collapse-content">
+                        <p style="padding: 10px 0;">BigBloc is one of the few building material companies generating <strong>Carbon Credits</strong> due to its eco-friendly manufacturing. With global carbon trading picking up, this is a non-operating "hidden" revenue stream waiting to be monetized.</p>
+                    </div>
+
+                    <button class="collapsible">🏗️ The "Red Brick Ban" Narrative</button>
+                    <div class="collapse-content">
+                        <p style="padding: 10px 0;">Govt mandates in several states are banning red clay bricks in public projects to save topsoil. BigBloc, being the 2nd largest AAC player, is the primary beneficiary of this forced structural shift.</p>
+                    </div>
+
+                    <button class="collapsible">🤝 SCG Joint Venture (Tech Edge)</button>
+                    <div class="collapse-content">
+                        <p style="padding: 10px 0;">JV with <strong>Siam Cement Group (Thailand)</strong> for AAC Wall Panels (ALC). ALC panels are high-margin products used in rapid construction. First plant launched in Kheda, Gujarat. Orders secured from <strong>Tata Projects</strong> for Micron's semiconductor unit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="technicals" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Price Action & Moving Averages</span></div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Indicator</th>
+                                    <th>Value</th>
+                                    <th>Signal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Current Price</td>
+                                    <td>₹66.40</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>50 DMA</td>
+                                    <td>₹58.40</td>
+                                    <td><span class="tag tag-green">Bullish (Price > 50 DMA)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>200 DMA</td>
+                                    <td>₹65.10</td>
+                                    <td><span class="tag tag-green">Golden Cross Potential</span></td>
+                                </tr>
+                                <tr>
+                                    <td>RSI (14)</td>
+                                    <td>~58</td>
+                                    <td><span class="tag tag-blue">Neutral</span></td>
+                                </tr>
+                                <tr>
+                                    <td>52W High/Low</td>
+                                    <td>₹119 / ₹48</td>
+                                    <td>Recovering from lows</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size: 0.8rem; margin-top: 1rem;">*Note: Historical price charts must account for the 1:1 Bonus Issue in 2024. Adjusted prices show the stock consolidating near ₹65 support.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header"><span class="card-title">Volume Analysis</span></div>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;">📊 <strong>1 Week Avg Vol:</strong> Moderate rise post-merger news.</li>
+                        <li style="margin-bottom: 0.5rem;">📉 <strong>Delivery %:</strong> High delivery % suggests accumulation by long-term investors at these levels.</li>
+                        <li style="margin-bottom: 0.5rem;">🐋 <strong>Bulk Deals:</strong> Shankar Sharma bought 3.65 Lakh shares in May 2024 (pre-bonus price ₹235, adj. approx ₹117). Stock currently available at ~40% discount to ace investor's entry price.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="insiders" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">👥 Promoter & Insider Activity (Last 6 Months)</span>
+                    <span class="tag tag-green">Positive Signal</span>
+                </div>
+                <p style="margin-bottom: 1rem;">Promoters have been consistently <strong>increasing their stake</strong> via open market purchases, signaling confidence in the turnaround.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Insider / Promoter</th>
+                                <th>Action</th>
+                                <th>Quantity</th>
+                                <th>Price Range</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sep 2025</td>
+                                <td>Madhu Narayan Saboo</td>
+                                <td class="text-green">BUY</td>
+                                <td>75,000</td>
+                                <td>Market Price</td>
+                            </tr>
+                            <tr>
+                                <td>Sep 2025</td>
+                                <td>Narayan Sitaram Saboo (HUF)</td>
+                                <td class="text-green">BUY</td>
+                                <td>18,756</td>
+                                <td>~₹59.75</td>
+                            </tr>
+                            <tr>
+                                <td>Dec 2024</td>
+                                <td>Narayan Sitaram Saboo (HUF)</td>
+                                <td class="text-green">BUY</td>
+                                <td>50,000</td>
+                                <td>~₹108 (Pre-Bonus)</td>
+                            </tr>
+                            <tr>
+                                <td>Nov 2024</td>
+                                <td>Madhu Narayan Saboo</td>
+                                <td class="text-green">BUY</td>
+                                <td>5,000</td>
+                                <td>~₹102 (Pre-Bonus)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 1rem; background: #f0fdf4; padding: 10px; border-radius: 8px; font-size: 0.9rem;">
+                    <strong>Insight:</strong> Promoters currently hold ~72.8% stake. No shares are pledged. Continuous buying during price corrections is a strong vote of confidence.
+                </div>
+            </div>
+        </div>
+
+        <div id="valuation" class="tab-content">
+            <div class="rec-box">
+                <div class="rec-badge">Recommendation: ACCUMULATE / BUY</div>
+                <div style="margin-bottom: 0.5rem; opacity: 0.8;">Target Price Range (12-18 Months)</div>
+                <div class="target-price">₹95 – ₹110</div>
+                <div style="margin-top: 0.5rem; color: #86efac; font-weight: 600;">Potential Upside: 45% - 65%</div>
+                <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.7;">Risk Level: High (Small Cap Turnaround)</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <span class="card-title">Valuation Checks</span>
+                    <table style="margin-top: 1rem;">
+                        <tr>
+                            <td><strong>P/B Ratio</strong></td>
+                            <td>4.0x (High, but justifies growth)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>EV/EBITDA</strong></td>
+                            <td>High (due to depressed earnings)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fair Value (DCF)</strong></td>
+                            <td>~₹63 (Current price implies market expects growth)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <span class="card-title">Investment Thesis</span>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li><strong>Bull Case:</strong> Successful merger synergy + Govt GST cut + Umargaon plant stabilization leads to doubling of revenue. Stock re-rates to ₹120+.</li>
+                        <li><strong>Bear Case:</strong> Construction slowdown persists, raw material costs rise. Stock consolidates at ₹50-55 support.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="background: rgba(255, 247, 237, 0.5); border: 1px solid #fed7aa;">
+                <div class="card-header"><span class="card-title" style="color: #9a3412;">⚠️ Key Risks</span></div>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                    <li><strong>Execution Risk:</strong> Delay in scaling up the new MP plant or SCG JV.</li>
+                    <li><strong>Cyclicality:</strong> Real estate slowdown can severely impact AAC block demand.</li>
+                    <li><strong>Competition:</strong> Unorganized sector still holds significant market share in bricks.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>Sources:</strong> BSE/NSE Filings, Screener.in, Trendlyne, Company Investor Presentations (FY25/26).</p>
+        <p><em>Disclaimer: This report is for informational purposes only and does not constitute financial advice. Please consult a SEBI registered investment advisor before trading.</em></p>
+        <p>Generated on: <span id="date"></span></p>
+    </footer>
+
+</div>
+
+<script>
+    // Tab Switching Logic
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+        
+        // Re-render charts if hidden (Chart.js quirk fix)
+        if(tabName === 'financials' && window.finChart) {
+            window.finChart.resize();
+        }
+    }
+
+    // Collapsible Logic
+    var coll = document.getElementsByClassName("collapsible");
+    for (var i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active-collapse");
+            var content = this.nextElementSibling;
+            if (content.style.maxHeight){
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } 
+        });
+    }
+
+    // Date
+    document.getElementById("date").innerHTML = new Date().toLocaleDateString();
+
+    // Chart.js - Financial Chart
+    document.addEventListener("DOMContentLoaded", function() {
+        var ctx = document.getElementById('financialChart').getContext('2d');
+        window.finChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['FY21', 'FY22', 'FY23', 'FY24', 'FY25 (Est)'],
+                datasets: [
+                    {
+                        label: 'Revenue (₹ Cr)',
+                        data: [103, 175, 200, 247, 229],
+                        backgroundColor: '#2563eb',
+                        yAxisID: 'y',
+                    },
+                    {
+                        label: 'Net Profit (₹ Cr)',
+                        data: [0.38, 7.7, 16, 11, -7.3], // Q2 FY26 loss impacted TTM
+                        type: 'line',
+                        borderColor: '#16a34a',
+                        borderWidth: 2,
+                        yAxisID: 'y1',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Revenue' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Profit' }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
